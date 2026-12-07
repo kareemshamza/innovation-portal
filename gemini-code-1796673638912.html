@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Innovation University — Interactive Exam & Question Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-overlay: rgba(248, 250, 252, 0.76);
+      --glass-bg: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --border: #cbd5e1;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg-overlay: rgba(9, 13, 22, 0.82);
+      --glass-bg: rgba(15, 23, 42, 0.84);
+      --glass-border: rgba(148, 163, 184, 0.18);
+      --card-bg: rgba(30, 41, 59, 0.92);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --danger: #f87171;
+      --success: #4ade80;
+      --border: #334155;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: var(--text-main);
+      background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), url('innovation uni.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      transition: color 0.25s ease;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .dot-online {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .btn-owner {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      border: none;
+    }
+
+    .container {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 28px auto;
+      padding: 0 18px 24px;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .login-wrapper {
+      max-width: 480px;
+      margin: 24px auto;
+    }
+
+    .uni-hero {
+      width: 100%;
+      height: 185px;
+      border-radius: 16px;
+      object-fit: cover;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+    }
+
+    .domain-hint {
+      font-size: 0.82rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .user-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .subject-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .subject-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .subject-icon {
+      font-size: 1.8rem;
+    }
+
+    .badge-count {
+      background: rgba(2, 132, 199, 0.14);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .question-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: start;
+      padding: 14px 16px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--glass-bg);
+      color: var(--text-main);
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .option-btn.correct {
+      background: rgba(22, 163, 74, 0.16);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .option-btn.wrong {
+      background: rgba(220, 38, 38, 0.16);
+      border-color: var(--danger);
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    .feedback-panel {
+      margin-top: 16px;
+      padding: 15px;
+      border-radius: 13px;
+      background: var(--card-bg);
+      border-inline-start: 4px solid var(--primary);
+      display: none;
+    }
+
+    .credits-footer {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--glass-border);
+      padding: 20px 24px;
+      margin-top: auto;
+    }
+
+    .credits-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .credits-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .team-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .team-member-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .group-pill {
+      background: rgba(2, 132, 199, 0.14);
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+      font-size: 0.9rem;
+    }
+
+    th {
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .highlight-me {
+      background: rgba(2, 132, 199, 0.14);
+      font-weight: 800;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="innovation uni.jpeg" alt="Innovation University" onerror="this.style.display='none'" />
+      <div>
+        <div class="brand-title">Innovation University</div>
+        <div class="brand-sub" data-i18n="platformSub">Interactive Exam & Question Bank</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="pill-badge" title="Active Sessions">
+        <span class="dot-online"></span>
+        <span data-i18n="onlineLabel">Online Now:</span>
+        <span id="onlineCount">0</span>
+      </div>
+
+      <button class="btn btn-primary" id="openRankBtn" onclick="openRankings()">
+        <span>🏆</span>
+        <span data-i18n="rankingsBtn">Rankings</span>
+      </button>
+
+      <button class="btn btn-owner hidden" id="ownerPanelBtn" onclick="openOwnerPanel()">
+        <span>⚙️</span>
+        <span data-i18n="ownerBtn">Admin Panel</span>
+      </button>
+
+      <button class="btn" onclick="toggleLanguage()" id="langBtn">عربي</button>
+      <button class="btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+      <button class="btn" onclick="refreshApp()" title="Refresh">🔄</button>
+      <button class="btn btn-danger hidden" id="logoutBtn" onclick="logout()" data-i18n="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. LOGIN VIEW -->
+    <section id="loginView" class="login-wrapper glass-card">
+      <img src="innovation uni.jpeg" alt="Innovation University Building" class="uni-hero" onerror="this.style.display='none'" />
+      <h2 style="margin-bottom: 6px; font-weight: 800;">Innovation University</h2>
+      <p style="color: var(--text-muted); margin-bottom: 18px; font-size: 0.92rem;" data-i18n="loginDesc">
+        Sign in with your name, @way.com email, and group (1 to 16).
+      </p>
+
+      <div class="form-group">
+        <label data-i18n="fullNameLabel">Full Name</label>
+        <input type="text" id="studentName" class="input" placeholder="Enter your full name" />
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="emailLabel">Email (@way.com)</label>
+        <input type="email" id="studentEmail" class="input" dir="ltr" placeholder="name@way.com" />
+        <div class="domain-hint" id="domainHintText"></div>
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="groupLabel">Select Group (Group 1 - Group 16)</label>
+        <select id="studentGroup" class="select"></select>
+      </div>
+
+      <div id="loginError" class="error-msg"></div>
+
+      <button class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 1rem; margin-top: 8px;" onclick="handleLogin()" data-i18n="enterBtn">
+        Enter Platform
+      </button>
+    </section>
+
+    <!-- 2. DASHBOARD / SUBJECTS VIEW -->
+    <section id="dashboardView" class="hidden">
+      <div class="glass-card user-banner">
+        <div>
+          <h2 id="welcomeUser" style="font-weight: 800;"></h2>
+          <p id="userMeta" style="color: var(--text-muted); font-size: 0.92rem; margin-top: 4px;"></p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <div class="pill-badge">
+            <span data-i18n="totalScoreLabel">Total Score:</span>
+            <span id="totalScoreDisplay" style="color: var(--primary); font-size: 1.05rem;">0</span>
+          </div>
+          <button class="btn btn-primary" onclick="openRankings()">
+            🏆 <span data-i18n="checkMyRank">Check My Rank</span>
+          </button>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom: 14px; font-weight: 800;" data-i18n="chooseSubject">Select a Subject (1,000 MCQs per subject)</h3>
+      <div class="subjects-grid" id="subjectsGrid"></div>
+    </section>
+
+    <!-- 3. QUIZ VIEW -->
+    <section id="quizView" class="glass-card hidden">
+      <div class="quiz-top">
+        <div>
+          <button class="btn" onclick="backToDashboard()" data-i18n="backBtn">← Back to Subjects</button>
+          <span id="quizSubjectTitle" style="font-weight: 800; font-size: 1.15rem; margin-inline-start: 10px;"></span>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <span class="pill-badge">
+            <span data-i18n="questionCounter">Question:</span>
+            <span id="qNumberDisplay">1 / 1000</span>
+          </span>
+          <span class="pill-badge">
+            <span data-i18n="subjectScoreLabel">Subject Score:</span>
+            <span id="subjectScoreDisplay" style="color: var(--success);">0</span>
+          </span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 14px; flex-wrap: wrap;">
+        <span style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="jumpLabel">Jump to question (1 - 1000):</span>
+        <input type="number" id="jumpInput" class="input" style="width: 110px; padding: 6px 10px;" min="1" max="1000" />
+        <button class="btn" onclick="jumpToQuestion()" data-i18n="goBtn">Go</button>
+      </div>
+
+      <div class="question-box">
+        <div class="question-text" id="questionText"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="feedback-panel" id="feedbackPanel">
+          <div id="feedbackTitle" style="font-weight: 800; margin-bottom: 6px;"></div>
+          <div id="correctOrderList" style="font-size: 0.92rem; line-height: 1.6;"></div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; gap: 10px;">
+        <button class="btn" onclick="prevQuestion()" data-i18n="prevBtn">Previous</button>
+        <button class="btn btn-primary" onclick="nextQuestion()" data-i18n="nextBtn">Next</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- PREPARED BY TEAM FOOTER -->
+  <footer class="credits-footer" dir="ltr">
+    <div class="credits-inner">
+      <div class="credits-title">Prepared By</div>
+      <div class="team-grid">
+        <div class="team-member-card">
+          <span>Kareem Sameh</span>
+          <span class="group-pill">G14</span>
+        </div>
+        <div class="team-member-card">
+          <span>Amira Tamer</span>
+          <span class="group-pill">G6</span>
+        </div>
+        <div class="team-member-card">
+          <span>Joudy Ahmed</span>
+          <span class="group-pill">G6</span>
+        </div>
+        <div class="team-member-card">
+          <span>Fares</span>
+          <span class="group-pill">G14</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- RANKINGS MODAL -->
+  <div class="modal-backdrop" id="rankingsModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-weight: 800;">🏆 <span data-i18n="rankingsModalTitle">Leaderboard & Rankings</span></h3>
+        <button class="btn" onclick="closeModal('rankingsModal')">✕</button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+        <div>
+          <label style="font-size: 0.85rem; font-weight: 700; display: block; margin-bottom: 4px;" data-i18n="filterSubjectLabel">Subject or Overall:</label>
+          <select id="rankSubjectSelect" class="select" onchange="renderRankingsTable()"></select>
+        </div>
+        <div>
+          <label style="font-size: 0.85rem; font-weight: 700; display: block; margin-bottom: 4px;" data-i18n="filterGroupLabel">Group Scope:</label>
+          <select id="rankGroupSelect" class="select" onchange="renderRankingsTable()"></select>
+        </div>
+      </div>
+
+      <div id="myRankBanner" class="pill-badge" style="width: 100%; justify-content: center; padding: 12px; margin-bottom: 12px; font-size: 0.96rem;"></div>
+
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="thRank">Rank</th>
+              <th data-i18n="thName">Student Name</th>
+              <th data-i18n="thGroup">Group</th>
+              <th data-i18n="thPoints">Points</th>
+            </tr>
+          </thead>
+          <tbody id="rankingsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN MODAL -->
+  <div class="modal-backdrop" id="ownerModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-weight: 800;">⚙️ <span data-i18n="ownerModalTitle">Admin Control Panel</span></h3>
+        <button class="btn" onclick="closeModal('ownerModal')">✕</button>
+      </div>
+
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;" id="ownerEmailDisplay"></p>
+
+      <div class="form-group">
+        <label data-i18n="addQuestionTitle">Add Custom Question to Subject</label>
+        <select id="adminSubjectSelect" class="select" style="margin-bottom: 8px;"></select>
+        <input type="text" id="adminQText" class="input" placeholder="Question text..." style="margin-bottom: 8px;" />
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+          <input type="text" id="adminOpt0" class="input" placeholder="Option 1" />
+          <input type="text" id="adminOpt1" class="input" placeholder="Option 2" />
+          <input type="text" id="adminOpt2" class="input" placeholder="Option 3" />
+          <input type="text" id="adminOpt3" class="input" placeholder="Option 4" />
+        </div>
+        <select id="adminCorrectIdx" class="select" style="margin-bottom: 8px;">
+          <option value="0">Correct Answer: Option 1</option>
+          <option value="1">Correct Answer: Option 2</option>
+          <option value="2">Correct Answer: Option 3</option>
+          <option value="3">Correct Answer: Option 4</option>
+        </select>
+        <button class="btn btn-primary" onclick="adminAddCustomQuestion()" data-i18n="saveQuestionBtn">Save Question</button>
+      </div>
+
+      <hr style="border: 0; border-top: 1px solid var(--border); margin: 18px 0;" />
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn btn-danger" onclick="adminResetAllScores()" data-i18n="resetScoresBtn">Reset All Scores & Rankings</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SUPABASE REST API & ADMIN / DOMAIN CONFIGURATION
+    // =========================================================================
+    const SUPABASE_URL = "https://twtgehvftepmbqknadoq.supabase.co/rest/v1";
+    const SUPABASE_ANON_KEY = "sb_publishable_4yqKxp3TXmP6Ydub77H_Aw_YbYMl4WI";
+    const SUPABASE_TABLE = "students";
+
+    const ADMIN_EMAIL = "admin@way.com";
+    const ALLOWED_DOMAIN = "@way.com";
+
+    function getSupabaseHeaders() {
+      const headers = {
+        "Content-Type": "application/json",
+        "Prefer": "resolution=merge-duplicates,return=representation"
+      };
+      if (SUPABASE_ANON_KEY) {
+        headers["apikey"] = SUPABASE_ANON_KEY;
+        headers["Authorization"] = `Bearer ${SUPABASE_ANON_KEY}`;
+      }
+      return headers;
+    }
+
+    async function sbUpsertStudent(studentObj) {
+      if (!SUPABASE_ANON_KEY) return;
+      try {
+        await fetch(`${SUPABASE_URL}/${SUPABASE_TABLE}?on_conflict=email`, {
+          method: "POST",
+          headers: getSupabaseHeaders(),
+          body: JSON.stringify({
+            email: studentObj.email,
+            name: studentObj.name,
+            student_group: studentObj.group,
+            scores: studentObj.scores || {},
+            progress: studentObj.progress || {},
+            answered: studentObj.answered || {},
+            updated_at: studentObj.updated_at || new Date().toISOString()
+          })
+        });
+      } catch (err) {
+        console.warn("Supabase sync skipped:", err);
+      }
+    }
+
+    async function sbFetchAllStudents() {
+      const localDb = getLocalStudents();
+      if (!SUPABASE_ANON_KEY) return localDb;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/${SUPABASE_TABLE}?select=*`, {
+          method: "GET",
+          headers: getSupabaseHeaders()
+        });
+        if (!res.ok) return localDb;
+        const rows = await res.json();
+        if (Array.isArray(rows)) {
+          const merged = { ...localDb };
+          rows.forEach(r => {
+            const prev = merged[r.email] || {};
+            const prevTotal = getStudentTotalScore(prev);
+            const cloudTotal = getStudentTotalScore({ scores: r.scores || {} });
+            // Keep whichever has higher points if local has newer unsynced answers
+            const bestScores = prevTotal > cloudTotal ? prev.scores : (r.scores || prev.scores || {});
+            merged[r.email] = {
+              email: r.email,
+              name: r.name || prev.name,
+              group: r.student_group || r.group || prev.group || "Group 1",
+              scores: bestScores,
+              progress: r.progress || prev.progress || {},
+              answered: r.answered || prev.answered || {},
+              updated_at: r.updated_at || prev.updated_at || new Date().toISOString()
+            };
+          });
+          localStorage.setItem("iu_students_db_v3", JSON.stringify(merged));
+          return merged;
+        }
+      } catch (err) {
+        console.warn("Supabase fetch fallback to local:", err);
+      }
+      return localDb;
+    }
+
+    async function sbResetAllScores() {
+      if (!SUPABASE_ANON_KEY) return;
+      try {
+        await fetch(`${SUPABASE_URL}/${SUPABASE_TABLE}?email=neq.__none__`, {
+          method: "PATCH",
+          headers: getSupabaseHeaders(),
+          body: JSON.stringify({ scores: {}, progress: {}, answered: {}, updated_at: new Date().toISOString() })
+        });
+      } catch (err) {
+        console.warn("Supabase reset skipped:", err);
+      }
+    }
+
+    // =========================================================================
+    // 2. SEVEN UNIVERSITY SUBJECTS
+    // =========================================================================
+    const SUBJECTS = [
+      { id: "math1", nameEn: "Math 1", nameAr: "ماث 1 (Math 1)", icon: "📐" },
+      { id: "math0", nameEn: "Math 0", nameAr: "ماث 0 (Math 0)", icon: "➗" },
+      { id: "english", nameEn: "English", nameAr: "إنجليش (English)", icon: "📘" },
+      { id: "entrepreneurship", nameEn: "Entrepreneurship", nameAr: "ريادة أعمال (Entrepreneurship)", icon: "🚀" },
+      { id: "human_rights", nameEn: "Human Rights", nameAr: "حقوق إنسان (Human Rights)", icon: "⚖️" },
+      { id: "computer", nameEn: "Computer Science", nameAr: "كمبيوتر (Computer Science)", icon: "💻" },
+      { id: "physics", nameEn: "Physics", nameAr: "فيزيكس (Physics)", icon: "⚛️" }
+    ];
+
+    // =========================================================================
+    // 3. LOCALIZATION
+    // =========================================================================
+    const I18N = {
+      en: {
+        platformSub: "Interactive Exam & Question Bank",
+        onlineLabel: "Online Now:",
+        rankingsBtn: "Rankings",
+        ownerBtn: "Admin Panel",
+        logoutBtn: "Logout",
+        loginDesc: "Sign in with your name, @way.com email, and group (1 to 16).",
+        fullNameLabel: "Full Name",
+        emailLabel: "Email (@way.com)",
+        groupLabel: "Select Group (Group 1 - Group 16)",
+        enterBtn: "Enter Platform",
+        totalScoreLabel: "Total Score:",
+        checkMyRank: "Check My Rank",
+        chooseSubject: "Select a Subject (1,000 MCQs per subject)",
+        backBtn: "← Back to Subjects",
+        questionCounter: "Question:",
+        subjectScoreLabel: "Subject Score:",
+        jumpLabel: "Jump to question (1 - 1000):",
+        goBtn: "Go",
+        prevBtn: "Previous",
+        nextBtn: "Next",
+        rankingsModalTitle: "Leaderboard & Rankings",
+        filterSubjectLabel: "Subject or Overall:",
+        filterGroupLabel: "Group Scope:",
+        thRank: "Rank",
+        thName: "Account Name",
+        thGroup: "Group",
+        thPoints: "Points",
+        ownerModalTitle: "Admin Control Panel",
+        addQuestionTitle: "Add Custom Question to Subject",
+        saveQuestionBtn: "Save Question",
+        resetScoresBtn: "Reset All Scores & Rankings",
+        allSubjectsOpt: "All Subjects Combined (Overall Rank)",
+        allGroupsOpt: "All Groups (Group 1 - 16)",
+        questionsCount: "1,000 MCQs",
+        startQuiz: "Continue Practice →"
+      },
+      ar: {
+        platformSub: "منصة الاختبارات وبنك الأسئلة",
+        onlineLabel: "المتصلون الآن:",
+        rankingsBtn: "المراكز والترتيب",
+        ownerBtn: "لوحة الأدمن",
+        logoutBtn: "خروج",
+        loginDesc: "سجّل دخولك بالاسم، الإيميل (@way.com)، والجروب للبدء في الحل.",
+        fullNameLabel: "الاسم الكامل",
+        emailLabel: "الإيميل الخاص (@way.com)",
+        groupLabel: "اختر الجروب (Group 1 - Group 16)",
+        enterBtn: "دخول إلى المنصة",
+        totalScoreLabel: "مجموع نقاطك الكلي:",
+        checkMyRank: "اعرف مركزك الآن",
+        chooseSubject: "اختر المادة الدراسية (1,000 سؤال لكل مادة)",
+        backBtn: "← العودة للمواد",
+        questionCounter: "سؤال:",
+        subjectScoreLabel: "نقاط المادة:",
+        jumpLabel: "انتقل لسؤال رقم (1 - 1000):",
+        goBtn: "اذهب",
+        prevBtn: "السؤال السابق",
+        nextBtn: "السؤال التالي",
+        rankingsModalTitle: "لوحة المراكز والترتيب",
+        filterSubjectLabel: "اختر المادة أو الكل:",
+        filterGroupLabel: "نطاق الترتيب:",
+        thRank: "المركز",
+        thName: "اسم الحساب",
+        thGroup: "الجروب",
+        thPoints: "النقاط",
+        ownerModalTitle: "لوحة تحكم الأدمن (Admin Panel)",
+        addQuestionTitle: "إضافة سؤال مخصص لمادة",
+        saveQuestionBtn: "حفظ السؤال في بنك المادة",
+        resetScoresBtn: "تصفير جميع النقاط والمراكز",
+        allSubjectsOpt: "كل المواد مجتمعة (الترتيب العام)",
+        allGroupsOpt: "كل الجروبات (Group 1 - 16)",
+        questionsCount: "1,000 سؤال اختياري",
+        startQuiz: "استكمل الحل من حيث توقفت ←"
+      }
+    };
+
+    let currentLang = localStorage.getItem("iu_lang_v3") || "en";
+    let currentTheme = localStorage.getItem("iu_theme_v3") || "light";
+    let currentUser = JSON.parse(localStorage.getItem("iu_user_v3") || "null");
+    let activeSubject = null;
+    let currentQuestionIndex = 0;
+    let questionBanks = {};
+
+    // =========================================================================
+    // 4. REAL ONLINE PRESENCE TRACKING
+    // =========================================================================
+    const sessionId = "sess_" + Math.random().toString(36).slice(2, 10);
+    const channel = ("BroadcastChannel" in window) ? new BroadcastChannel("iu_online_channel_v3") : null;
+    let activeSessions = new Set();
+
+    function syncPresence() {
+      if (currentUser) {
+        activeSessions.add(sessionId);
+        if (channel) channel.postMessage({ type: "PING", id: sessionId });
+      } else {
+        activeSessions.delete(sessionId);
+        if (channel) channel.postMessage({ type: "LEAVE", id: sessionId });
+      }
+      document.getElementById("onlineCount").textContent = activeSessions.size;
+    }
+
+    if (channel) {
+      channel.onmessage = (e) => {
+        if (e.data.type === "PING") {
+          activeSessions.add(e.data.id);
+          if (currentUser) channel.postMessage({ type: "PONG", id: sessionId });
+        } else if (e.data.type === "PONG") {
+          activeSessions.add(e.data.id);
+        } else if (e.data.type === "LEAVE") {
+          activeSessions.delete(e.data.id);
+        }
+        document.getElementById("onlineCount").textContent = activeSessions.size;
+      };
+    }
+
+    window.addEventListener("beforeunload", () => {
+      if (channel) channel.postMessage({ type: "LEAVE", id: sessionId });
+    });
+
+    // =========================================================================
+    // 5. GENERATE 1,000 QUESTIONS PER SUBJECT
+    // =========================================================================
+    function generate1000Questions(subjectId) {
+      const custom = JSON.parse(localStorage.getItem("iu_custom_q_" + subjectId) || "[]");
+      const list = [...custom];
+
+      const templates = {
+        math1: (n) => {
+          const a = (n % 12) + 2;
+          const b = (n % 9) + 1;
+          return {
+            q: `[Math 1 — Q${n}] Find the derivative f'(x) of f(x) = ${a}x² + ${b}x + 7:`,
+            options: [`${2 * a}x + ${b}`, `${a}x + ${b}`, `${2 * a}x² + ${b}`, `${a * b}x`],
+            correct: 0
+          };
+        },
+        math0: (n) => {
+          const x = (n % 15) + 2;
+          const c = (n % 10) + 3;
+          const rhs = 2 * x + c;
+          return {
+            q: `[Math 0 — Q${n}] Solve for x: 2x + ${c} = ${rhs}`,
+            options: [`x = ${x}`, `x = ${x + 2}`, `x = ${x - 1}`, `x = ${rhs}`],
+            correct: 0
+          };
+        },
+        english: (n) => {
+          const items = [
+            { q: "Choose the correct form: She _____ to Innovation University every morning.", opts: ["goes", "go", "going", "gone"], c: 0 },
+            { q: "Select the synonym of 'Innovative':", opts: ["Creative", "Outdated", "Passive", "Routine"], c: 0 },
+            { q: "Identify the correct sentence:", opts: ["They have finished their project.", "They has finished their project.", "They finishing their project.", "They was finish their project."], c: 0 },
+            { q: "Choose the right preposition: We are proud _____ our university.", opts: ["of", "in", "at", "on"], c: 0 }
+          ];
+          const pick = items[n % items.length];
+          return { q: `[English — Q${n}] ${pick.q}`, options: pick.opts, correct: pick.c };
+        },
+        entrepreneurship: (n) => {
+          const items = [
+            { q: "What does MVP stand for in startup development?", opts: ["Minimum Viable Product", "Maximum Value Proposition", "Market Validation Plan", "Managed Venture Portfolio"], c: 0 },
+            { q: "Which document outlines a startup's business model on a single page?", opts: ["Business Model Canvas", "Balance Sheet", "Tax Audit", "Articles of Association"], c: 0 },
+            { q: "What is the primary goal of market segmentation?", opts: ["Targeting specific customer groups effectively", "Increasing fixed overhead costs", "Eliminating product feedback", "Avoiding customer interviews"], c: 0 }
+          ];
+          const pick = items[n % items.length];
+          return { q: `[Entrepreneurship — Q${n}] ${pick.q}`, options: pick.opts, correct: pick.c };
+        },
+        human_rights: (n) => {
+          const items = [
+            { q: "In which year was the Universal Declaration of Human Rights (UDHR) adopted?", opts: ["1948", "1919", "1965", "1990"], c: 0 },
+            { q: "Which principle states that human rights belong to every person equally?", opts: ["Universality", "Exclusivity", "Conditional Privilege", "Localism"], c: 0 },
+            { q: "The right to education is classified under which category of rights?", opts: ["Economic, Social, and Cultural Rights", "Commercial Tariffs", "Maritime Law", "Corporate Governance"], c: 0 }
+          ];
+          const pick = items[n % items.length];
+          return { q: `[Human Rights — Q${n}] ${pick.q}`, options: pick.opts, correct: pick.c };
+        },
+        computer: (n) => {
+          const items = [
+            { q: "What is the binary representation of decimal number 10?", opts: ["1010", "1100", "1001", "1110"], c: 0 },
+            { q: "Which data structure operates on a LIFO (Last-In, First-Out) principle?", opts: ["Stack", "Queue", "Linked List", "Hash Table"], c: 0 },
+            { q: "What does CPU stand for?", opts: ["Central Processing Unit", "Computer Personal Utility", "Core Program Uploader", "Control Panel Unit"], c: 0 }
+          ];
+          const pick = items[n % items.length];
+          return { q: `[Computer Science — Q${n}] ${pick.q}`, options: pick.opts, correct: pick.c };
+        },
+        physics: (n) => {
+          const m = (n % 10) + 2;
+          const a = (n % 5) + 3;
+          return {
+            q: `[Physics — Q${n}] Calculate the net force (F = m × a) for mass m = ${m} kg and acceleration a = ${a} m/s²:`,
+            options: [`${m * a} N`, `${m + a} N`, `${m * a + 5} N`, `${Math.abs(m - a)} N`],
+            correct: 0
+          };
+        }
+      };
+
+      while (list.length < 1000) {
+        const idx = list.length + 1;
+        const generated = templates[subjectId](idx);
+        const shift = idx % 4;
+        const rotatedOpts = generated.options.map((_, i) => generated.options[(i + shift) % 4]);
+        const newCorrect = (generated.correct - shift + 4) % 4;
+        list.push({
+          q: generated.q,
+          options: rotatedOpts,
+          correct: newCorrect
+        });
+      }
+      return list;
+    }
+
+    // =========================================================================
+    // 6. INITIALIZE UI
+    // =========================================================================
+    function init() {
+      const groupSelect = document.getElementById("studentGroup");
+      const rankGroupSelect = document.getElementById("rankGroupSelect");
+      groupSelect.innerHTML = "";
+      rankGroupSelect.innerHTML = `<option value="ALL">${I18N[currentLang].allGroupsOpt}</option>`;
+
+      for (let i = 1; i <= 16; i++) {
+        const gVal = `Group ${i}`;
+        groupSelect.innerHTML += `<option value="${gVal}">${gVal}</option>`;
+        rankGroupSelect.innerHTML += `<option value="${gVal}">${gVal}</option>`;
+      }
+
+      const adminSubSel = document.getElementById("adminSubjectSelect");
+      adminSubSel.innerHTML = SUBJECTS.map(s => `<option value="${s.id}">${s.nameEn}</option>`).join("");
+
+      applyTheme(currentTheme);
+      applyLanguage(currentLang);
+
+      if (currentUser) {
+        showDashboard();
+      } else {
+        showLogin();
+      }
+      syncPresence();
+      sbFetchAllStudents();
+    }
+
+    function applyTheme(theme) {
+      currentTheme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("iu_theme_v3", theme);
+      document.getElementById("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+
+    function toggleTheme() {
+      applyTheme(currentTheme === "light" ? "dark" : "light");
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("iu_lang_v3", lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = lang === "en" ? "عربي" : "English";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+
+      document.getElementById("domainHintText").textContent = lang === "en"
+        ? `Required domain: ${ALLOWED_DOMAIN}`
+        : `الدومين المطلوب للدخول: ${ALLOWED_DOMAIN}`;
+
+      if (currentUser && !document.getElementById("dashboardView").classList.contains("hidden")) {
+        renderSubjectsGrid();
+      } else if (currentUser && !document.getElementById("quizView").classList.contains("hidden") && activeSubject) {
+        renderQuestion();
+      }
+    }
+
+    function toggleLanguage() {
+      applyLanguage(currentLang === "en" ? "ar" : "en");
+    }
+
+    function refreshApp() {
+      saveCurrentProgress(currentQuestionIndex, false);
+      location.reload();
+    }
+
+    // =========================================================================
+    // 7. AUTHENTICATION & SAVED PROGRESS PER USER & SUBJECT
+    // =========================================================================
+    function getLocalStudents() {
+      return JSON.parse(localStorage.getItem("iu_students_db_v3") || "{}");
+    }
+
+    function saveLocalStudents(db) {
+      localStorage.setItem("iu_students_db_v3", JSON.stringify(db));
+    }
+
+    function persistCurrentUser(syncCloud = false) {
+      if (!currentUser) return;
+      currentUser.updated_at = new Date().toISOString();
+      const db = getLocalStudents();
+      db[currentUser.email] = currentUser;
+      saveLocalStudents(db);
+      localStorage.setItem("iu_user_v3", JSON.stringify(currentUser));
+      if (syncCloud) {
+        sbUpsertStudent(currentUser);
+      }
+    }
+
+    function saveCurrentProgress(idx, syncCloud = false) {
+      if (!currentUser || !activeSubject) return;
+      if (!currentUser.progress) currentUser.progress = {};
+      currentUser.progress[activeSubject.id] = idx;
+      persistCurrentUser(syncCloud);
+    }
+
+    async function handleLogin() {
+      let name = document.getElementById("studentName").value.trim();
+      const email = document.getElementById("studentEmail").value.trim().toLowerCase();
+      const group = document.getElementById("studentGroup").value;
+      const errBox = document.getElementById("loginError");
+
+      errBox.style.display = "none";
+
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@way\.com$/i;
+      if (!emailRegex.test(email)) {
+        errBox.textContent = currentLang === "en"
+          ? `Only valid emails ending with ${ALLOWED_DOMAIN} are allowed.`
+          : `يجب إدخال إيميل ينتهي بـ ${ALLOWED_DOMAIN} فقط.`;
+        errBox.style.display = "block";
+        return;
+      }
+
+      if (!name) {
+        name = email === ADMIN_EMAIL.toLowerCase() ? "Admin" : email.split("@")[0];
+      }
+
+      const db = getLocalStudents();
+      const prev = db[email] || {};
+      const studentRecord = {
+        name,
+        email,
+        group,
+        scores: prev.scores || {},
+        progress: prev.progress || {},
+        answered: prev.answered || {},
+        updated_at: new Date().toISOString()
+      };
+
+      db[email] = studentRecord;
+      saveLocalStudents(db);
+      await sbUpsertStudent(studentRecord);
+
+      currentUser = studentRecord;
+      localStorage.setItem("iu_user_v3", JSON.stringify(currentUser));
+      showDashboard();
+      syncPresence();
+    }
+
+    function logout() {
+      saveCurrentProgress(currentQuestionIndex, true);
+      currentUser = null;
+      activeSubject = null;
+      localStorage.removeItem("iu_user_v3");
+      syncPresence();
+      showLogin();
+    }
+
+    function showLogin() {
+      document.getElementById("loginView").classList.remove("hidden");
+      document.getElementById("dashboardView").classList.add("hidden");
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("logoutBtn").classList.add("hidden");
+      document.getElementById("ownerPanelBtn").classList.add("hidden");
+    }
+
+    function showDashboard() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("dashboardView").classList.remove("hidden");
+      document.getElementById("logoutBtn").classList.remove("hidden");
+
+      if (currentUser && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+        document.getElementById("ownerPanelBtn").classList.remove("hidden");
+      } else {
+        document.getElementById("ownerPanelBtn").classList.add("hidden");
+      }
+
+      const db = getLocalStudents();
+      if (db[currentUser.email]) {
+        currentUser = {
+          ...db[currentUser.email],
+          scores: db[currentUser.email].scores || {},
+          progress: db[currentUser.email].progress || {},
+          answered: db[currentUser.email].answered || {}
+        };
+        localStorage.setItem("iu_user_v3", JSON.stringify(currentUser));
+      }
+
+      const total = getStudentTotalScore(currentUser);
+      document.getElementById("welcomeUser").textContent =
+        currentLang === "en" ? `Welcome, ${currentUser.name}` : `أهلاً بك، ${currentUser.name}`;
+      document.getElementById("userMeta").textContent = `${currentUser.group} • ${currentUser.email}`;
+      document.getElementById("totalScoreDisplay").textContent = total;
+
+      renderSubjectsGrid();
+    }
+
+    function getStudentTotalScore(student) {
+      if (!student || !student.scores) return 0;
+      return Object.values(student.scores).reduce((sum, val) => sum + (Number(val) || 0), 0);
+    }
+
+    function renderSubjectsGrid() {
+      const grid = document.getElementById("subjectsGrid");
+      grid.innerHTML = "";
+      SUBJECTS.forEach(sub => {
+        const subScore = (currentUser.scores && currentUser.scores[sub.id]) || 0;
+        const savedIdx = (currentUser.progress && currentUser.progress[sub.id]) || 0;
+        const title = currentLang === "en" ? sub.nameEn : sub.nameAr;
+        const card = document.createElement("div");
+        card.className = "subject-card";
+        card.onclick = () => startSubjectQuiz(sub.id);
+        card.innerHTML = `
+          <div class="subject-header">
+            <span class="subject-icon">${sub.icon}</span>
+            <span class="badge-count">${I18N[currentLang].questionsCount}</span>
+          </div>
+          <div>
+            <h4 style="font-weight: 800; font-size: 1.05rem; margin-bottom: 4px;">${title}</h4>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">
+              ${currentLang === "en" ? "Score:" : "النقاط:"} <strong style="color: var(--success);">${subScore}</strong>
+              • ${currentLang === "en" ? "Last Q:" : "آخر سؤال:"} <strong>#${savedIdx + 1}</strong>
+            </div>
+          </div>
+          <div style="color: var(--primary); font-weight: 800; font-size: 0.9rem;">${I18N[currentLang].startQuiz}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 8. QUIZ ENGINE RESUMING EXACT SAVED QUESTION & ANSWER STATE
+    // =========================================================================
+    function startSubjectQuiz(subjectId) {
+      activeSubject = SUBJECTS.find(s => s.id === subjectId);
+      if (!questionBanks[subjectId]) {
+        questionBanks[subjectId] = generate1000Questions(subjectId);
+      }
+      const savedIndex = (currentUser && currentUser.progress && typeof currentUser.progress[subjectId] === "number")
+        ? currentUser.progress[subjectId]
+        : 0;
+      currentQuestionIndex = Math.min(Math.max(savedIndex, 0), questionBanks[subjectId].length - 1);
+
+      document.getElementById("dashboardView").classList.add("hidden");
+      document.getElementById("quizView").classList.remove("hidden");
+      document.getElementById("quizSubjectTitle").textContent =
+        currentLang === "en" ? activeSubject.nameEn : activeSubject.nameAr;
+
+      renderQuestion();
+    }
+
+    function backToDashboard() {
+      saveCurrentProgress(currentQuestionIndex, true);
+      showDashboard();
+    }
+
+    function renderFeedbackForQuestion(item, selectedIdx) {
+      const letters = ["A", "B", "C", "D"];
+      const feedbackPanel = document.getElementById("feedbackPanel");
+      const feedbackTitle = document.getElementById("feedbackTitle");
+      const correctOrderList = document.getElementById("correctOrderList");
+
+      if (selectedIdx === item.correct) {
+        feedbackTitle.style.color = "var(--success)";
+        feedbackTitle.textContent = currentLang === "en"
+          ? "✅ Correct Answer! (+10 points for this question)"
+          : "✅ إجابة صحيحة! (+10 نقاط لهذا السؤال)";
+        correctOrderList.innerHTML = "";
+      } else {
+        feedbackTitle.style.color = "var(--danger)";
+        feedbackTitle.textContent = currentLang === "en"
+          ? "❌ Wrong Answer! Here is the correct answer and full ordered options:"
+          : "❌ إجابة خاطئة! إليك الإجابة الصحيحة والترتيب الكامل للاختيارات:";
+
+        let orderedHtml = `<div style="margin-bottom:6px; color: var(--success); font-weight:800;">
+          ${currentLang === "en" ? "Correct Option:" : "الاختيار الصحيح هو:"} (${letters[item.correct]}) ${item.options[item.correct]}
+        </div><ol style="padding-inline-start: 20px;">`;
+
+        item.options.forEach((opt, i) => {
+          const isCorr = i === item.correct;
+          orderedHtml += `<li style="${isCorr ? 'color:var(--success);font-weight:800;' : ''}">
+            (${letters[i]}) ${opt} ${isCorr ? (currentLang === "en" ? "← [Correct]" : "← [الإجابة الصحيحة]") : ""}
+          </li>`;
+        });
+        orderedHtml += `</ol>`;
+        correctOrderList.innerHTML = orderedHtml;
+      }
+
+      feedbackPanel.style.display = "block";
+    }
+
+    function renderQuestion() {
+      const bank = questionBanks[activeSubject.id];
+      const item = bank[currentQuestionIndex];
+      const subScore = (currentUser.scores && currentUser.scores[activeSubject.id]) || 0;
+      const subjAnswered = (currentUser.answered && currentUser.answered[activeSubject.id]) || {};
+      const previouslySelected = subjAnswered[currentQuestionIndex];
+
+      saveCurrentProgress(currentQuestionIndex, false);
+
+      document.getElementById("qNumberDisplay").textContent = `${currentQuestionIndex + 1} / ${bank.length}`;
+      document.getElementById("subjectScoreDisplay").textContent = subScore;
+      document.getElementById("questionText").textContent = item.q;
+      document.getElementById("feedbackPanel").style.display = "none";
+
+      const optionsList = document.getElementById("optionsList");
+      optionsList.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<strong style="color: var(--primary);">${letters[idx]}.</strong> <span>${optText}</span>`;
+
+        if (typeof previouslySelected === "number") {
+          btn.disabled = true;
+          if (idx === item.correct) btn.classList.add("correct");
+          if (idx === previouslySelected && previouslySelected !== item.correct) btn.classList.add("wrong");
+        } else {
+          btn.onclick = () => handleAnswer(idx);
+        }
+
+        optionsList.appendChild(btn);
+      });
+
+      if (typeof previouslySelected === "number") {
+        renderFeedbackForQuestion(item, previouslySelected);
+      }
+    }
+
+    async function handleAnswer(selectedIdx) {
+      const bank = questionBanks[activeSubject.id];
+      const item = bank[currentQuestionIndex];
+      const buttons = document.querySelectorAll("#optionsList .option-btn");
+
+      if (!currentUser.answered) currentUser.answered = {};
+      if (!currentUser.answered[activeSubject.id]) currentUser.answered[activeSubject.id] = {};
+      const alreadyAnswered = typeof currentUser.answered[activeSubject.id][currentQuestionIndex] === "number";
+
+      currentUser.answered[activeSubject.id][currentQuestionIndex] = selectedIdx;
+      saveCurrentProgress(currentQuestionIndex, false);
+
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.correct) b.classList.add("correct");
+        if (idx === selectedIdx && selectedIdx !== item.correct) b.classList.add("wrong");
+      });
+
+      if (selectedIdx === item.correct && !alreadyAnswered) {
+        if (!currentUser.scores) currentUser.scores = {};
+        currentUser.scores[activeSubject.id] = (currentUser.scores[activeSubject.id] || 0) + 10;
+        document.getElementById("subjectScoreDisplay").textContent = currentUser.scores[activeSubject.id];
+      }
+
+      persistCurrentUser(true);
+      renderFeedbackForQuestion(item, selectedIdx);
+    }
+
+    function nextQuestion() {
+      const bank = questionBanks[activeSubject.id];
+      if (currentQuestionIndex < bank.length - 1) {
+        currentQuestionIndex++;
+        saveCurrentProgress(currentQuestionIndex, true);
+        renderQuestion();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        saveCurrentProgress(currentQuestionIndex, true);
+        renderQuestion();
+      }
+    }
+
+    function jumpToQuestion() {
+      const val = parseInt(document.getElementById("jumpInput").value, 10);
+      const bank = questionBanks[activeSubject.id];
+      if (!isNaN(val) && val >= 1 && val <= bank.length) {
+        currentQuestionIndex = val - 1;
+        saveCurrentProgress(currentQuestionIndex, true);
+        renderQuestion();
+      }
+    }
+
+    // =========================================================================
+    // 9. LEADERBOARD / RANKINGS (ALL REGISTERED ACCOUNTS ORDERED BY POINTS)
+    // =========================================================================
+    async function openRankings() {
+      const subSel = document.getElementById("rankSubjectSelect");
+      subSel.innerHTML = `<option value="ALL">${I18N[currentLang].allSubjectsOpt}</option>`;
+      SUBJECTS.forEach(s => {
+        subSel.innerHTML += `<option value="${s.id}">${currentLang === "en" ? s.nameEn : s.nameAr}</option>`;
+      });
+
+      const grpSel = document.getElementById("rankGroupSelect");
+      grpSel.options[0].textContent = I18N[currentLang].allGroupsOpt;
+
+      if (currentUser) {
+        persistCurrentUser(false);
+      }
+      await sbFetchAllStudents();
+      renderRankingsTable();
+      document.getElementById("rankingsModal").style.display = "flex";
+    }
+
+    function renderRankingsTable() {
+      const selectedSub = document.getElementById("rankSubjectSelect").value;
+      const selectedGrp = document.getElementById("rankGroupSelect").value;
+      const db = getLocalStudents();
+
+      // Ensure currentUser is always included in the list
+      if (currentUser && !db[currentUser.email]) {
+        db[currentUser.email] = currentUser;
+      }
+
+      let studentsList = Object.values(db);
+      if (selectedGrp !== "ALL") {
+        studentsList = studentsList.filter(st => st.group === selectedGrp);
+      }
+
+      const ranked = studentsList.map(st => {
+        const pts = selectedSub === "ALL"
+          ? getStudentTotalScore(st)
+          : ((st.scores && Number(st.scores[selectedSub])) || 0);
+        return { ...st, computedPoints: pts };
+      }).sort((a, b) => {
+        if (b.computedPoints !== a.computedPoints) {
+          return b.computedPoints - a.computedPoints;
+        }
+        // Tie-breaker: keep consistent order by email/name so every account has a distinct rank #1..#N
+        return String(a.email).localeCompare(String(b.email));
+      });
+
+      const tbody = document.getElementById("rankingsTbody");
+      tbody.innerHTML = "";
+
+      let myRankText = currentLang === "en"
+        ? `Total Registered Accounts: ${ranked.length}`
+        : `إجمالي الحسابات المسجلة: ${ranked.length}`;
+
+      ranked.forEach((st, idx) => {
+        const rankNum = idx + 1;
+        const isMe = currentUser && st.email.toLowerCase() === currentUser.email.toLowerCase();
+        if (isMe) {
+          myRankText = currentLang === "en"
+            ? `Your Current Rank is #${rankNum} out of ${ranked.length} accounts (${st.computedPoints} pts)`
+            : `مركزك الحالي هو #${rankNum} من إجمالي ${ranked.length} حساب (${st.computedPoints} نقطة)`;
+        }
+
+        const tr = document.createElement("tr");
+        if (isMe) tr.className = "highlight-me";
+        tr.innerHTML = `
+          <td><strong>#${rankNum}</strong></td>
+          <td>${st.name} ${isMe ? (currentLang === "en" ? "(You)" : "(أنت)") : ""}</td>
+          <td>${st.group}</td>
+          <td><strong>${st.computedPoints}</strong></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("myRankBanner").textContent = myRankText;
+    }
+
+    // =========================================================================
+    // 10. EXCLUSIVE ADMIN PANEL (admin@way.com ONLY)
+    // =========================================================================
+    function openOwnerPanel() {
+      if (!currentUser || currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return;
+      document.getElementById("ownerEmailDisplay").textContent =
+        (currentLang === "en" ? "Logged in as Admin: " : "مسجل بصلاحيات الأدمن: ") + currentUser.email;
+      document.getElementById("ownerModal").style.display = "flex";
+    }
+
+    function adminAddCustomQuestion() {
+      if (!currentUser || currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return;
+      const subId = document.getElementById("adminSubjectSelect").value;
+      const qText = document.getElementById("adminQText").value.trim();
+      const opts = [
+        document.getElementById("adminOpt0").value.trim(),
+        document.getElementById("adminOpt1").value.trim(),
+        document.getElementById("adminOpt2").value.trim(),
+        document.getElementById("adminOpt3").value.trim()
+      ];
+      const correct = parseInt(document.getElementById("adminCorrectIdx").value, 10);
+
+      if (!qText || opts.some(o => !o)) {
+        alert(currentLang === "en" ? "Please fill in the question and all 4 options." : "يرجى ملء نص السؤال والاختيارات الأربعة.");
+        return;
+      }
+
+      const key = "iu_custom_q_" + subId;
+      const existing = JSON.parse(localStorage.getItem(key) || "[]");
+      existing.unshift({ q: qText, options: opts, correct });
+      localStorage.setItem(key, JSON.stringify(existing));
+
+      questionBanks[subId] = generate1000Questions(subId);
+
+      document.getElementById("adminQText").value = "";
+      document.getElementById("adminOpt0").value = "";
+      document.getElementById("adminOpt1").value = "";
+      document.getElementById("adminOpt2").value = "";
+      document.getElementById("adminOpt3").value = "";
+
+      alert(currentLang === "en" ? "Question added successfully!" : "تمت إضافة السؤال بنجاح!");
+    }
+
+    async function adminResetAllScores() {
+      if (!currentUser || currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return;
+      const db = getLocalStudents();
+      Object.keys(db).forEach(email => {
+        db[email].scores = {};
+        db[email].progress = {};
+        db[email].answered = {};
+      });
+      saveLocalStudents(db);
+      if (currentUser) {
+        currentUser.scores = {};
+        currentUser.progress = {};
+        currentUser.answered = {};
+        localStorage.setItem("iu_user_v3", JSON.stringify(currentUser));
+      }
+      await sbResetAllScores();
+      showDashboard();
+      alert(currentLang === "en" ? "All scores and progress have been reset." : "تم تصفير جميع النقاط والمراكز والتقدم.");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    init();
+  </script>
+</body>
+</html>
